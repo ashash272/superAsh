@@ -1,3 +1,4 @@
+import { OpeningSequence } from './OpeningSequence';
 import { ProjectShelf } from './ProjectCard';
 import { renderScale } from './game/display';
 import { TalkingAsh } from './TalkingAsh';
@@ -17,7 +18,7 @@ import {
   type Progress,
 } from './data/progress';
 type Overlay =
-  'menu' | 'help' | 'pause' | 'reveal' | 'showcase' | 'gallery' | 'map' | 'meet' | 'final' | null;
+  'intro' | 'menu' | 'help' | 'pause' | 'reveal' | 'showcase' | 'gallery' | 'map' | 'meet' | 'final' | null;
 export default function App() {
   const host = useRef<HTMLDivElement>(null),
     game = useRef<Phaser.Game | null>(null);
@@ -27,7 +28,7 @@ export default function App() {
   const [nearbyAction, setNearbyAction] = useState('Star');
   const [ready, setReady] = useState(false),
     [started, setStarted] = useState(false),
-    [overlay, setOverlay] = useState<Overlay>('menu'),
+    [overlay, setOverlay] = useState<Overlay>('intro'),
     [progress, setProgress] = useState<Progress>(readProgress),
     [toast, setToast] = useState(''),
     [health, setHealth] = useState(3),
@@ -72,10 +73,10 @@ export default function App() {
         setOverlay('showcase');
       },
       toast: setToast,
-      'request-start': start,
+      'request-start': () => { if (state.current.overlay !== 'intro') start(); },
       escape: () =>
         setOverlay((v) =>
-          v === 'meet' ? (state.current.started ? null : 'menu') : v === null ? 'pause' : v === 'showcase' || v === 'reveal' || v === 'final' ? v : null,
+          v === 'intro' ? v : v === 'meet' ? (state.current.started ? null : 'menu') : v === null ? 'pause' : v === 'showcase' || v === 'reveal' || v === 'final' ? v : null,
         ),
     };
     Object.entries(listeners).forEach(([k, v]) => bridge.on(k, v));
@@ -176,6 +177,10 @@ export default function App() {
   };
   return (
     <main className={portrait ? 'app portrait' : 'app'}>
+      {overlay === 'intro' && <OpeningSequence ready={ready} onEnter={() => {
+        start();
+        bridge.emit('travel', 0);
+      }} />}
       <header className="topbar">
         <a
           className="wordmark"
@@ -295,7 +300,7 @@ export default function App() {
             </div>
           </div>
         )}
-        {overlay && overlay !== 'menu' && (
+        {overlay && overlay !== 'menu' && overlay !== 'intro' && (
           <div className="scrim">
             <section
               className={`panel ${overlay === 'showcase' ? 'showcase show-' + showId : ''} ${(overlay === 'final' || overlay === 'meet') ? 'final-panel' : ''} ${overlay === 'pause' ? 'pause-panel' : ''}`}

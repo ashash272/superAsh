@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 async function start(page: any) {
   await page.goto('/');
-  await page.getByRole('button', { name: 'START ADVENTURE' }).click();
+  await page.getByRole('button', { name: 'Skip intro' }).click();
   await page.waitForTimeout(750);
 }
 async function hobby(page: any, name: string) {
@@ -255,7 +255,7 @@ test.describe('portrait polish', () => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/');
-    await expect(page.getByRole('button', { name: 'START ADVENTURE' })).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Skip intro' })).toBeEnabled();
     await page.screenshot({ path: 'design/portrait-start.png' });
     const pixels = await page.locator('canvas').evaluate((c: HTMLCanvasElement) => ({
       width: c.width,
@@ -266,7 +266,7 @@ test.describe('portrait polish', () => {
       390,
     );
     await expect(page.getByRole('button', { name: /My disciplines/ })).toHaveCount(0);
-    await page.getByRole('button', { name: 'START ADVENTURE' }).tap();
+    await page.getByRole('button', { name: 'Skip intro' }).tap();
     await expect(page.locator('.hud')).not.toContainText('I love astronomy');
     await page.waitForTimeout(900);
     const playerY = () =>
