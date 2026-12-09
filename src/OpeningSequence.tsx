@@ -10,13 +10,20 @@ const scenes = [
     line: 'Pick up the controllers. Play inside the world.',
     duration: 4500,
   },
-  { title: 'Come inside.', line: 'A whole new point of view.', duration: 3500 },
-  { title: 'Now, mixed reality.', line: 'Where the game meets your world.', duration: 4200 },
   { title: 'Back to reality.', line: 'The imagination comes with me.', duration: 2200 },
-  { title: 'Hi, I’m Ash.', line: 'And there’s so much more to play with.', duration: 4500 },
+  { title: 'Hi, I’m Ash.', line: 'And there’s so much more to play with.', duration: 6500 },
   { title: 'Your turn to explore.', line: 'Welcome to my world.', duration: 0 },
 ];
-const labels = ['Kinect', 'Leap Motion', 'VR', 'Joystick', 'Game Console'];
+const technologies = [
+  ['2D Games', 'M4 5h24v22H4z M4 20h24 M9 15l4-5 4 5 4-8 5 8'],
+  ['3D Games', 'M16 3 29 10v13L16 30 3 23V10z M3 10l13 7 13-7 M16 17v13'],
+  ['Augmented Reality', 'M7 3h18v26H7z M12 8l8 3v9l-8-3z M12 8l5-3 7 4-4 2 M20 20l4-3V9'],
+  ['VR', 'M4 9h24l2 14h-9l-5-5-5 5H2z M8 13v4 M24 13v4'],
+  ['Kinect', 'M3 8h26v7H3z M9 11h1 M23 11h1 M16 15v10 M10 26h12'],
+  ['Leap Motion', 'M7 27 3 16q0-3 3-1l4 5V7q2-4 4 0v8V4q2-4 4 0v11V6q2-3 4 0v10V9q2-3 4 0v13l-5 7H11z'],
+  ['Joystick', 'M5 24h22v6H5z M16 24V12 M11 7a5 5 0 1 0 10 0a5 5 0 1 0-10 0 M23 20h2'],
+  ['Game Console', 'M8 9h16q4 0 5 5l2 10q0 5-4 2l-6-5H11l-6 5q-4 3-4-2l2-10q1-5 5-5 M9 12v6 M6 15h6 M22 13h1 M25 17h1'],
+];
 export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready: boolean }) {
   const root = useRef<HTMLElement>(null);
   const [scene, setScene] = useState(0);
@@ -43,10 +50,10 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
     Promise.all(
       [
         'assets/character/ash-exact-approved.png',
-        'assets/intro/ash-3d.png',
+        'assets/intro/ash-hop.png',
+        'assets/intro/ash-presenting.png',
         'assets/intro/ash-vr.png',
         'assets/intro/ash-headset-off.png',
-        'assets/intro/studio.png',
       ].map(
         (src) =>
           new Promise<void>((resolve) => {
@@ -70,7 +77,7 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
     const timer = window.setTimeout(() => setScene((value) => value + 1), scenes[scene].duration);
     return () => window.clearTimeout(timer);
   }, [loaded, paused, visible, reduced, scene]);
-  const inside = scene === 3 || scene === 4;
+
   return (
     <section
       ref={root}
@@ -94,12 +101,8 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
       <div className="opening-stage" aria-hidden="true">
         <div className="opening-orbit" />
         <div className="opening-floor" />
-        <div className={'reality-room' + (inside ? ' visible' : '')}>
-          <img className="studio-backdrop" src={assetUrl('assets/intro/studio.png')} alt="" />
-          {[0, 1, 2, 3, 4].map((i) => (
-            <i key={i} className="world-orb" style={{ '--i': i } as CSSProperties} />
-          ))}
-          <div className="reality-grid" />
+        <div className="scene-transition" key={'transition-' + scene}>
+          <i /><i /><i />
         </div>
         {scene === 0 ? (
           <div className="puzzle-ash" key="puzzle">
@@ -121,7 +124,7 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
               />
             ))}
           </div>
-        ) : !inside ? (
+        ) : (
           <img
             key={scene}
             className={
@@ -131,13 +134,13 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
             src={assetUrl(
               scene === 2
                 ? 'assets/intro/ash-vr.png'
-                : scene === 5
+                : scene === 3
                   ? 'assets/intro/ash-headset-off.png'
-                  : 'assets/intro/ash-3d.png',
+                  : scene === 1 ? 'assets/intro/ash-hop.png' : 'assets/intro/ash-presenting.png',
             )}
             alt=""
           />
-        ) : null}
+        )}
         {scene === 2 && (
           <div className="vr-targets">
             <i />
@@ -145,16 +148,16 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
             <i />
           </div>
         )}
-        {scene >= 6 && (
+        {scene >= 4 && (
           <div className="tech-cloud">
-            {labels.map((label, i) => (
-              <span key={label} style={{ '--i': i } as CSSProperties}>
-                {label}
+            {technologies.map(([label, path], i) => (
+              <span key={label} style={{ '--i': i, '--row': Math.floor(i / 2) } as CSSProperties}>
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d={path} /></svg>
+                <b>{label}</b>
               </span>
             ))}
           </div>
         )}
-        {inside && <div className="visor-edge" />}
       </div>
       <div className="opening-caption" key={scene} aria-live="polite">
         <h1>{scenes[scene].title}</h1>

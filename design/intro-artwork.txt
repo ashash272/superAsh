@@ -5,3 +5,4 @@ ash-vr.png: Match the 3D character, add a fitted white VR headset over her hijab
 ash-headset-off.png: Match the 3D character, right hand lifting the headset above her forehead, left hand holding the controllers, full body and exposed smiling face, transparent background.
 studio.png: Contemporary creative studio interior, first-person view, arched window, walnut desk, warm plaster and lighting, lavender and cyan accents, portrait composition, no people or text.
 The intro uses generated rendered images animated in CSS, rather than a rigged 3D model. Captions supply dialogue.
+Revision: ash-hop.png uses a gentle upright hop with relaxed arms and softly bent knees. ash-presenting.png uses one hand on hip and an open palm presenting gesture. Generated with built-in imagegen from the same character reference. Removed inside-VR and mixed-reality scenes from playback.
