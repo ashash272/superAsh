@@ -278,18 +278,31 @@
 @keyframes gentle-hop { 0%{opacity:0;transform:translateY(7%) scale(.92)} 25%{opacity:1;transform:translateY(-5%) scale(1)} 65%{transform:translateY(2%) scale(1.015,.985)} 100%{transform:none} }
 .ash-return { animation:present-reveal .85s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes present-reveal { from{opacity:0;transform:translateY(18px) scale(.88);filter:blur(8px)} to{opacity:1;transform:none;filter:none} }
-.tech-cloud { position:absolute; inset:0 max(3%,calc((100% - 1000px)/2)); z-index:3; pointer-events:none; }
-.tech-cloud span { position:absolute; top:calc(5% + var(--row)*23%); left:0; width:clamp(112px,18vw,210px); min-height:70px; display:flex; align-items:center; gap:12px; padding:12px; border-radius:18px; color:#ecddff; background:linear-gradient(130deg,#44305dec,#20192ff5); border:1px solid #bea5e88a; box-shadow:0 8px 28px #0b061c66,inset 0 1px #ffffff25; animation:card-arrive .65s cubic-bezier(.2,1.2,.3,1) both; animation-delay:calc(var(--i)*.14s); }
-.tech-cloud span:nth-child(even) { left:auto; right:0; }
-.tech-cloud svg { width:38px; height:38px; flex:none; color:#b9fff0; }
-.tech-cloud b { font-size:clamp(12px,1.2vw,17px); line-height:1.2; }
-@keyframes card-arrive { from{opacity:0;transform:translateY(24px) scale(.7) rotate(-5deg)} to{opacity:1;transform:none} }
-@media(max-width:600px) {
-  .tech-cloud { inset:0 8px; }
-  .tech-cloud span { width:94px; min-height:70px; padding:7px 4px; flex-direction:column; gap:3px; text-align:center; }
-  .tech-cloud svg { width:30px; height:30px; }
-  .tech-cloud b { font-size:11px; }
-  .scene-4 .opening-ash,.scene-5 .opening-ash { max-width:65vw; }
-}
-@media(max-height:620px) { .tech-cloud span { min-height:48px; padding:4px; gap:2px; } .tech-cloud svg { width:22px;height:22px; } }
 @media(prefers-reduced-motion:reduce) { .opening * {animation:none!important;transition:none!important} .scene-transition{display:none} }
+
+/* Compact, staggered notifications around the final character. */
+.tech-cloud { position:absolute; inset:0 max(3%,calc((100% - 880px)/2)); z-index:3; pointer-events:none; }
+.tech-cloud span { position:absolute; left:2%; top:calc(12% + var(--row)*20%); display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:22px; background:#302541e8; border:1px solid #bfa5dc66; box-shadow:0 8px 22px #09051640; opacity:0; animation:notification-pop 12s ease-in-out infinite; animation-delay:calc(var(--i)*.8s); }
+.tech-cloud span:nth-child(even) { left:auto;right:2%; }
+.tech-cloud span:nth-child(3n) { margin-top:18px; }
+.tech-symbol { font-style:normal; font-size:25px; line-height:1; }
+.tech-cloud b { font-size:13px; font-weight:500; line-height:1.2; }
+@keyframes notification-pop { 0%{opacity:0;transform:translateY(15px) scale(.6)} 5%,24%{opacity:1;transform:none} 30%,100%{opacity:0;transform:translateY(-12px) scale(.95)} }
+.dimension-jump { animation:depth-arrival 1.5s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes depth-arrival { from{opacity:0;transform:translateX(-35px) scale(.85)} 65%{opacity:1;transform:translateX(5px) scale(1.02)} to{opacity:1;transform:none} }
+.ash-return { animation:caption-in .65s both; }
+.opening-ash { image-rendering:auto; }
+.is-paused .tech-cloud span { animation-play-state:paused; }
+@media(max-width:600px) {
+ .tech-cloud {inset:0 6px}
+ .tech-cloud span {padding:7px 8px;gap:5px;max-width:128px;left:0}
+ .tech-cloud span:nth-child(even){right:0}
+ .tech-symbol{font-size:22px}
+ .tech-cloud b{font-size:11px}
+ .scene-4 .opening-ash{max-width:74vw}
+}
+@media(prefers-reduced-motion:reduce) {
+ .tech-cloud {display:grid;grid-template-columns:1fr 1fr;align-content:space-between;gap:4px}
+ .tech-cloud span {position:static;opacity:1;margin:0!important;justify-self:start}
+ .tech-cloud span:nth-child(even){justify-self:end}
+}
