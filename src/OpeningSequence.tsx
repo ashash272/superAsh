@@ -44,10 +44,10 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
     Promise.all(
       [
         'assets/character/ash-exact-approved.png',
-        'assets/intro/ash-standing.png',
-        'assets/intro/ash-presenting.png',
-        'assets/intro/ash-vr.png',
-        'assets/intro/ash-headset-off.png',
+        'assets/intro/ash-cream-headsets.png',
+        'assets/intro/ash-brown-hijab.png',
+        'assets/intro/ash-red-vr.png',
+        'assets/intro/ash-red-headset-off.png',
       ].map(
         (src) =>
           new Promise<void>((resolve) => {
@@ -127,10 +127,10 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
             }
             src={assetUrl(
               scene === 2
-                ? 'assets/intro/ash-vr.png'
+                ? 'assets/intro/ash-red-vr.png'
                 : scene === 3
-                  ? 'assets/intro/ash-headset-off.png'
-                  : scene === 1 ? 'assets/intro/ash-standing.png' : 'assets/intro/ash-presenting.png',
+                  ? 'assets/intro/ash-red-headset-off.png'
+                  : scene === 1 ? 'assets/intro/ash-cream-headsets.png' : 'assets/intro/ash-brown-hijab.png',
             )}
             alt=""
           />
