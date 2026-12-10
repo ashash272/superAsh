@@ -85,19 +85,14 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
             onClick={() => setPaused((value) => !value)}
             aria-label={paused ? 'Resume intro' : 'Pause intro'}
           >
-            {paused ? '▶' : 'Ⅱ'}
+            <svg viewBox="0 0 24 24" aria-hidden="true">{paused ? <path d="m9 5 10 7-10 7Z" /> : <path d="M9 5v14M15 5v14" />}</svg>
           </button>
           <button disabled={!ready} onClick={onEnter}>
-            Skip intro ↗
+            Skip intro
           </button>
         </div>
       </header>
       <div className="opening-stage" aria-hidden="true">
-        <div className="opening-orbit" />
-        <div className="opening-floor" />
-        <div className="scene-transition" key={'transition-' + scene}>
-          <i /><i /><i />
-        </div>
         {scene === 0 ? (
           <div className="puzzle-ash" key="puzzle">
             {Array.from({ length: 12 }, (_, i) => (
@@ -135,13 +130,6 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
             alt=""
           />
         )}
-        {scene === 2 && (
-          <div className="vr-targets">
-            <i />
-            <i />
-            <i />
-          </div>
-        )}
         {scene >= 4 && (
           <div className="tech-cloud">
             {technologies.map(([label, icon], i) => (
@@ -160,14 +148,19 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
         </>}
         {scene === scenes.length - 1 ? (
           <button className="primary" disabled={!ready} onClick={onEnter}>
-            Let’s dive into Ash’s world ↗
+            Let’s dive into Ash’s world
           </button>
-        ) : (
-          <button className="opening-next" onClick={() => setScene((value) => value + 1)}>
-            Next →
-          </button>
-        )}
+        ) : null}
       </div>
+      <nav className="opening-navigation" aria-label="Intro slides">
+        <button aria-label="Previous slide" disabled={scene === 0} onClick={() => setScene(value => Math.max(0, value - 1))}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+        </button>
+        <span className="opening-count">{scene + 1} / {scenes.length}</span>
+        <button aria-label="Next slide" disabled={scene === scenes.length - 1} onClick={() => setScene(value => Math.min(scenes.length - 1, value + 1))}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+        </button>
+      </nav>
       <div
         className="opening-progress"
         aria-label={'Scene ' + (scene + 1) + ' of ' + scenes.length}

@@ -306,3 +306,42 @@
  .tech-cloud span {position:static;opacity:1;margin:0!important;justify-self:start}
  .tech-cloud span:nth-child(even){justify-self:end}
 }
+
+/* Match the frame to the artwork and keep controls within the visible viewport. */
+.opening { height:100dvh; grid-template-rows:auto minmax(0,1fr) auto auto; }
+.opening-stage { padding:8px 16px; container-type:size; }
+.opening-ash, .puzzle-ash { height:auto; width:auto; max-height:100%; max-width:100%; border-radius:20px; outline:1px solid #c5a8ed55; box-shadow:0 12px 40px #08051255; }
+.opening-ash { aspect-ratio:auto; object-fit:contain; animation:artwork-arrive .65s ease-out both; }
+.puzzle-ash { width:min(66.666cqh, 100cqw); height:auto; aspect-ratio:2/3; }
+@keyframes artwork-arrive { from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:none} }
+.opening-header > div { display:flex; align-items:center; gap:8px; }
+.opening-header button { margin:0; font-size:13px; display:inline-flex; align-items:center; justify-content:center; }
+.opening svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.opening button:focus { outline:none; }
+.opening button:focus-visible { outline:2px solid #cbb5eb; outline-offset:3px; }
+.opening-navigation { display:flex; align-items:center; justify-content:center; gap:18px; padding:8px 16px max(12px,env(safe-area-inset-bottom)); }
+.opening-navigation button { display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%; border:1px solid #c5a8ed40; background:#ffffff06; color:#e5d8f5; box-shadow:none; }
+.opening-navigation button:disabled { opacity:.25; cursor:default; }
+.opening-navigation button:not(:disabled):hover { background:#ffffff12; }
+.opening-count { font-size:12px; color:#b9a8cb; font-variant-numeric:tabular-nums; }
+.opening-progress { display:none; }
+.opening-caption .primary { font-family:inherit; font-size:14px; letter-spacing:0; text-transform:none; padding:10px 22px; min-height:44px; }
+.scene-4 .opening-ash { max-width:100%; }
+@media(max-width:600px) {
+ .opening-header {padding:8px 12px}
+ .opening-stage {padding:6px 18px}
+ .opening-caption h1 {font-size:clamp(24px,6vw,32px);margin-bottom:6px}
+ .opening-caption p {font-size:13px;line-height:1.4;margin-bottom:0}
+ .opening-caption {padding:8px 16px 0}
+ .opening-navigation {padding-top:6px;gap:16px}
+ .scene-4 .opening-stage {padding-bottom:64px}
+ .scene-4 .tech-cloud {inset:auto 12px 4px;height:52px;display:flex;justify-content:center;align-items:center}
+ .scene-4 .tech-cloud span {top:0;left:50%;right:auto;max-width:none;margin:0;animation:mobile-notification 12s ease-in-out infinite;animation-delay:calc(var(--i)*1.5s)}
+ .scene-4 .tech-cloud span:nth-child(even) {right:auto;left:50%}
+ @keyframes mobile-notification {0%{opacity:0;transform:translate(-50%,8px)} 3%,10%{opacity:1;transform:translate(-50%,0)} 12%,100%{opacity:0;transform:translate(-50%,-5px)}}
+}
+@media(prefers-reduced-motion:reduce) {
+ .opening-ash {animation:none}
+ .scene-4 .tech-cloud {display:none}
+ .scene-4 .opening-stage {padding-bottom:8px}
+}
