@@ -585,7 +585,12 @@ export default function App() {
                   miniActive && ['Yoga', 'Tennis', 'Padel'].includes(hobbyName)
                     ? <span className="action-word">{hobbyName === 'Yoga' ? 'HOLD' : 'HIT'}</span>
                     : <span className="action-content"><ActionIcon action={miniActive ? hobbyName : nearbyAction} />{!miniActive && nearbyAction === 'Portal' && <span className="action-caption">Open</span>}</span>
-                ) : ['←', '→', '↑'][i]}
+                ) : (
+                  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
+                    fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 12h16m-7-7 7 7-7 7" transform={`rotate(${key === 'left' ? 180 : key === 'jump' ? -90 : 0} 12 12)`} />
+                  </svg>
+                )}
               </button>
             ))}
           </div>
