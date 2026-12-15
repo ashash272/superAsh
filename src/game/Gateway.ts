@@ -105,7 +105,7 @@ export class Gateway extends Phaser.Scene {
     this.background();
     this.platforms = this.physics.add.staticGroup();
     this.platform(0, 650, width);
-    this.player = this.physics.add.sprite(120, 600, 'ash-atlas', 8).setScale(0.36).setDepth(10);
+    this.player = this.physics.add.sprite(120, 590, 'ash-atlas', 8).setScale(0.5).setDepth(10);
     this.player.setSize(68, 192).setOffset(64, 54).setMaxVelocity(290, 750).setDragX(1800);
     this.physics.add.collider(this.player, this.platforms);
     this.cameras.main.setZoom(renderScale);
@@ -568,7 +568,7 @@ export class Gateway extends Phaser.Scene {
       .setText(hint)
       .setPosition(
         Phaser.Math.Clamp(this.player.x, 160, worlds[this.world].width - 160),
-        this.player.y + 85,
+        this.player.getBottomCenter().y + 39,
       )
       .setVisible(
         !!hint &&

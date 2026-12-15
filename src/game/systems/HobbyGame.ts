@@ -401,7 +401,7 @@ export class HobbyGame {
       if (o.getData('hobby-prompt'))
         (o as Phaser.GameObjects.Text).setVisible(viewWidth(this.s) > 650);
     });
-    this.s.player.setVisible(true).setPosition(this.cx - 275, 600);
+    this.s.player.setVisible(true).setPosition(this.cx - 275, 590);
     (this.s.player.body as Phaser.Physics.Arcade.Body).enable = true;
     this.s.cameras.main
       .setZoom(renderScale)
