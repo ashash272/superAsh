@@ -17,6 +17,9 @@ import {
   saveProgress,
   type Progress,
 } from './data/progress';
+const compactPortalNames: Record<string, string> = {
+  vr: 'VR', ar: 'AR', xr: 'Mixed / XR', motion: 'Kinect', interactive: 'Interactive',
+};
 type Overlay =
   'intro' | 'menu' | 'help' | 'pause' | 'reveal' | 'showcase' | 'gallery' | 'map' | 'meet' | 'final' | null;
 export default function App() {
@@ -226,16 +229,17 @@ export default function App() {
         <div className="game" ref={host} />
         <div className="vignette" />
         {started && world === 1 && !overlay && (
-          <nav className="portal-links" aria-label="Portfolio portals">
-            {[...categories.map(c => c.title), 'Meet Ash'].map((title, index) => (
-              <button key={title} onClick={() => bridge.emit('choose-portal', index)}>
-                {title}
+          <nav className="world-links portal-links" aria-label="Portfolio portals">
+            {[...categories, { id: 'meet', title: 'Meet Ash' }].map(({ id, title }, index) => (
+              <button key={id} aria-label={title} title={title} onClick={() => bridge.emit('choose-portal', index)}>
+                <span className="portal-full">{title}</span>
+                <span className="portal-compact">{compactPortalNames[id] ?? title}</span>
               </button>
             ))}
           </nav>
         )}
         {started && world === 0 && !overlay && (
-          <div className="hobby-navigation" aria-label="Hobby spaces">
+          <div className="world-links hobby-navigation" aria-label="Hobby spaces">
             {['Tennis', 'Padel', 'Yoga', 'Archery'].map((name, i) => (
               <button
                 key={name}
