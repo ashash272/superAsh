@@ -81,6 +81,9 @@ const titles: Record<string, string> = {
   'Ice skating Kinect': 'Ice Skating Kinect',
   'Leap motion': 'Leap Motion',
   'Vr goal keeper': 'VR Goalkeeper',
+  EyeSimulation: 'Eye Simulation',
+  FruitNinjaGame: 'Fruit Ninja VR',
+  'ui interaction vr': 'VR UI Interaction',
 };
 const existingFolders = new Set([
   '2DGames/Game one', '2DGames/Game two', '2DGames/Game three', '2DGames/Game four',
