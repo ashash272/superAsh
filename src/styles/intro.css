@@ -312,7 +312,7 @@
 .opening-stage { padding:8px 16px; container-type:size; }
 .opening-ash, .puzzle-ash { height:auto; width:auto; max-height:100%; max-width:100%; border-radius:20px; outline:1px solid #c5a8ed55; box-shadow:0 12px 40px #08051255; }
 .opening-ash { aspect-ratio:auto; object-fit:contain; animation:artwork-arrive .65s ease-out both; }
-.puzzle-ash { width:min(66.666cqh, 100cqw); height:auto; aspect-ratio:2/3; }
+.puzzle-ash { overflow:hidden; width:min(66.666cqh, 100cqw); height:auto; aspect-ratio:2/3; }
 @keyframes artwork-arrive { from {opacity:0;transform:translateY(8px)} to {opacity:1;transform:none} }
 .opening-header > div { display:flex; align-items:center; gap:8px; }
 .opening-header button { margin:0; font-size:13px; display:inline-flex; align-items:center; justify-content:center; }

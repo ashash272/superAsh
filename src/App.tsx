@@ -199,10 +199,10 @@ export default function App() {
             onClick={() => {
               setStarted(true);
               setOverlay(null);
-              bridge.emit('travel', 1);
+              bridge.emit('travel', world === 1 ? 0 : 1);
             }}
           >
-            View my work ↗
+            {world === 1 ? 'Play Hobbies' : 'View my work ↗'}
           </button>
           <button onClick={() => setOverlay('map')} aria-label="World map">
             ⌖
@@ -225,6 +225,15 @@ export default function App() {
       <section className="viewport" aria-label="ASHIFY platform adventure">
         <div className="game" ref={host} />
         <div className="vignette" />
+        {started && world === 1 && !overlay && (
+          <nav className="portal-links" aria-label="Portfolio portals">
+            {[...categories.map(c => c.title), 'Meet Ash'].map((title, index) => (
+              <button key={title} onClick={() => bridge.emit('choose-portal', index)}>
+                {title}
+              </button>
+            ))}
+          </nav>
+        )}
         {started && world === 0 && !overlay && (
           <div className="hobby-navigation" aria-label="Hobby spaces">
             {['Tennis', 'Padel', 'Yoga', 'Archery'].map((name, i) => (

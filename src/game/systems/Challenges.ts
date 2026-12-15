@@ -36,14 +36,6 @@ export class Challenges {
   hobbies() {
     const s = this.s;
     bridge.emit('objective', 'Pick a hobby to play.');
-    const meetX = 155;
-    s.add.rectangle(meetX, 653, 205, 12, 0x312740).setStrokeStyle(1, 0xbca2d4).setDepth(2);
-    const meetAsh = () => bridge.emit('overlay', 'meet');
-    s.portal(meetX, 570, 'Meet Ash');
-    this.stations.push({ x: meetX, title: 'Open Meet Ash', action: meetAsh });
-    s.add.zone(meetX, 545, 150, 230).setInteractive({ useHandCursor: true }).on('pointerdown', () => {
-      if (s.started && !s.held && !this.mini) meetAsh();
-    });
     hobbies.forEach((name, i) => {
       const cx = hobbyCenter(i);
       buildHobbySpace(s, name, cx, i);
@@ -76,6 +68,7 @@ export class Challenges {
   }
   portfolio() {
     const s = this.s;
+    bridge.on('choose-portal', this.choosePortal);
     bridge.emit('objective', 'Open a portal to explore my work.');
     categories.forEach((c, i) => {
       const x = 280 + i * 340;
@@ -90,6 +83,22 @@ export class Challenges {
         });
     });
   }
+  openFinal() {
+    this.s.progress.finished = true;
+    this.s.persist();
+    bridge.emit('overlay', 'final');
+  }
+  choosePortal = (index: number) => {
+    const s = this.s;
+    if (s.world !== 1 || !s.started || s.held || s.transitioning) return;
+    const station = this.stations[index];
+    if (!station && index !== categories.length) return;
+    const x = station?.x ?? worlds[1].width - 150;
+    s.player.setPosition(x, 570).setVelocity(0, 0).setAccelerationX(0);
+    s.cameras.main.centerOn(x, 530);
+    if (station) station.action();
+    else this.openFinal();
+  };
   update(_delta: number, edge: boolean, _held: boolean, _dir: number) {
     const s = this.s;
     if (this.mini) {
@@ -103,17 +112,13 @@ export class Challenges {
     if (Math.abs(s.player.x - (worlds[s.world].width - 150)) < 110) {
       if (edge) {
         if (s.world < 1) s.go(s.world + 1);
-        else {
-          s.progress.finished = true;
-          s.persist();
-          bridge.emit('overlay', 'final');
-        }
+        else this.openFinal();
       }
       return s.world < 1 ? 'Continue' : 'Open Meet Ash';
     }
     if (station) {
       if (edge) station.action();
-      return s.world === 1 || station.title === 'Open Meet Ash' ? station.title : 'E · ' + station.title;
+      return s.world === 1 ? station.title : 'E · ' + station.title;
     }
     return 'Walk right → · Click an activity to try it';
   }
@@ -121,6 +126,7 @@ export class Challenges {
     return true;
   }
   destroy() {
+    bridge.off('choose-portal', this.choosePortal);
     bridge.off('choose-hobby', this.chooseHobby);
     this.mini?.destroy();
     if (this.keyHandler) this.s.input.keyboard?.off('keydown', this.keyHandler);
