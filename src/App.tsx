@@ -193,7 +193,7 @@ export default function App() {
             setOverlay(started ? 'pause' : 'menu');
           }}
         >
-          A<span>✦</span>SHIFY<span className="wordmark-dot">.</span>
+          A<span>✦</span>SHIFY
         </a>
         <span className="edition">GAME DEVELOPER · INTERACTIVE PORTFOLIO</span>
         <nav>

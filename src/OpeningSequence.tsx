@@ -79,7 +79,7 @@ export function OpeningSequence({ onEnter, ready }: { onEnter: () => void; ready
       aria-label="Welcome to Ash’s world"
     >
       <header className="opening-header">
-        <span>A✦SHIFY</span>
+        <span className="wordmark">A<span>✦</span>SHIFY</span>
         <div>
           <button
             onClick={() => setPaused((value) => !value)}
