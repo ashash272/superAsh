@@ -3,7 +3,7 @@ import { viewWidth } from '../display';
 import type { Gateway } from '../Gateway';
 
 export const hobbies = ['Tennis', 'Padel', 'Yoga', 'Archery'];
-export const hobbyCenter = (i: number) => i === 0 ? 780 : i === 1 ? 1850 : 620 + i * 1050;
+export const hobbyCenter = (i: number) => [780, 1850, 2900, 3770][i];
 
 /** Permanent, traversable spaces; equipment remains visible between rounds. */
 export function buildHobbySpace(s: Gateway, name: string, cx: number, index: number) {
