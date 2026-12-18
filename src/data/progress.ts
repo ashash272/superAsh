@@ -61,6 +61,7 @@ const portfolio: Record<string, Project[]> = {
     project('Virtual Reality/ChemistryLabSimulation', 'Chemistry Lab Simulation'),
     project('Virtual Reality/fire extinguisherSimulation', 'Fire Extinguisher Simulation'),
   ],
+  xr: [project('Virtual Reality/EyeSimulation', 'Eye Simulation')],
   ar: [project('Augmented Reality', 'AR Slingshot')],
 };
 const categoryFolders: Record<string, string> = {
@@ -88,7 +89,7 @@ const titles: Record<string, string> = {
 const existingFolders = new Set([
   '2DGames/Game one', '2DGames/Game two', '2DGames/Game three', '2DGames/Game four',
   '2DGames/Gmae five', 'Virtual Reality/ChemistryLabSimulation',
-  'Virtual Reality/fire extinguisherSimulation',
+  'Virtual Reality/fire extinguisherSimulation', 'Virtual Reality/EyeSimulation',
 ]);
 for (const path of Object.keys(assets)) {
   const [categoryFolder, folder] = path.slice('../../projects/'.length).split('/');
