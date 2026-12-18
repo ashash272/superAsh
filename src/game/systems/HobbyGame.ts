@@ -289,7 +289,7 @@ export class HobbyGame {
     this.fx.beginPath();
     this.fx.arc(
       this.cx,
-      465,
+      385,
       32,
       -Math.PI / 2,
       -Math.PI / 2 + Math.PI * 2 * Math.min(1, this.progress),
